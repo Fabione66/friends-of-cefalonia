@@ -5,11 +5,13 @@ on:
     branches: [main]
   workflow_dispatch:
 
-# Publishing happens by pushing the built site to the gh-pages branch, which
-# Pages serves directly. That needs only contents:write, unlike the Pages
-# deployment API, which cannot create a site with the default token.
+# Pubblica con il metodo diretto di GitHub Pages: nelle impostazioni del
+# progetto, Pages > Source deve essere "GitHub Actions". Il dominio si imposta
+# nella stessa pagina, in "Custom domain".
 permissions:
-  contents: write
+  contents: read
+  pages: write
+  id-token: write
 
 concurrency:
   group: pages
@@ -18,6 +20,9 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
 
@@ -34,25 +39,12 @@ jobs:
 
       - run: pnpm build
 
-      # Pages keeps the custom domain as a CNAME file on the published branch,
-      # and the deploy below replaces that branch wholesale. The file therefore
-      # has to come out of the build, from public/CNAME: without it every push
-      # to main unsets the domain and the HTTPS certificate stops being issued.
-      - name: Check the custom domain survived the build
-        run: test -s dist/CNAME
+      - uses: actions/configure-pages@v5
 
-      # gh-pages holds only generated output, so each deploy replaces it
-      # wholesale rather than accumulating history.
-      - name: Publish dist/ to gh-pages
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          touch dist/.nojekyll
-          cd dist
-          git init -q
-          git checkout -q -b gh-pages
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A
-          git commit -q -m "Deploy ${GITHUB_SHA}"
-          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" gh-pages
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+      - name: Publish
+        id: deployment
+        uses: actions/deploy-pages@v4
