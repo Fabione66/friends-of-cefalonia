@@ -22,6 +22,8 @@ export const GROUP_MEMBERS_PREFIX = "oltre";
 
 /** Da quanti anni il fondatore frequenta l'isola: è da lì che nasce il gruppo. */
 export const FOUNDER_YEARS = "trentacinque";
+/** Lo stesso numero in cifre, per le altre lingue: va cambiato insieme a quello sopra. */
+export const FOUNDER_YEARS_CIFRE = "35";
 
 /** Nome del fondatore, se vuole comparire. Vuoto = si parla di lui senza nominarlo. */
 export const FOUNDER_NAME = "";

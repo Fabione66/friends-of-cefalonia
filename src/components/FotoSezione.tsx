@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useLingua } from "@/i18n";
 
 /**
  * Una fotografia dentro una sezione, con la stessa regola dell'apertura: il
@@ -14,6 +15,7 @@ export default function FotoSezione({
   src: string; alt: string; credito?: string; altezza?: string; className?: string;
 }) {
   const [mancante, setMancante] = useState(false);
+  const { t } = useLingua();
   if (!src || mancante) return null;
 
   return (
@@ -23,7 +25,7 @@ export default function FotoSezione({
         className={`w-full ${altezza} object-cover rounded-3xl`} />
       {credito && (
         <figcaption className="mono text-[10px] text-[#93A9B0] mt-2 text-right">
-          Foto: {credito}
+          {t("Foto")}: {credito}
         </figcaption>
       )}
     </figure>

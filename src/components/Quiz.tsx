@@ -1,8 +1,10 @@
 import { useState } from "react";
 import { QUESTIONS } from "@/data/quiz";
+import { useLingua } from "@/i18n";
 
 export default function Quiz() {
   const [i, setI] = useState(0);
+  const { t } = useLingua();
   const [picked, setPicked] = useState<number | null>(null);
   const [score, setScore] = useState(0);
   const [done, setDone] = useState(false);
@@ -27,18 +29,18 @@ export default function Quiz() {
 
   if (done) {
     const verdict =
-      score === QUESTIONS.length ? "Conosci l'isola meglio di molti che ci vivono."
-      : score >= QUESTIONS.length - 2 ? "Ci sei quasi: ti manca qualche dettaglio."
-      : score >= QUESTIONS.length / 2 ? "Buona base. Il resto lo impari arrivando."
-      : "Hai tutto da scoprire — che è il modo migliore di partire.";
+      score === QUESTIONS.length ? t("Conosci l'isola meglio di molti che ci vivono.")
+      : score >= QUESTIONS.length - 2 ? t("Ci sei quasi: ti manca qualche dettaglio.")
+      : score >= QUESTIONS.length / 2 ? t("Buona base. Il resto lo impari arrivando.")
+      : t("Hai tutto da scoprire — che è il modo migliore di partire.");
     return (
       <div className="text-center py-10">
-        <p className="mono text-xs tracking-[.3em] text-[#2E93A6] uppercase">Risultato</p>
+        <p className="mono text-xs tracking-[.3em] text-[#2E93A6] uppercase">{t("Risultato")}</p>
         <p className="display text-5xl mt-3 text-[#0F3440]">{score} / {QUESTIONS.length}</p>
         <p className="text-[#4A6B75] mt-3 max-w-sm mx-auto">{verdict}</p>
         <button onClick={restart}
           className="mt-6 mono text-xs rounded-full px-5 py-2.5 border border-[#CADEDD] text-[#135E73] hover:border-[#2E93A6] transition-colors">
-          Rifallo ↻
+          {t("Rifallo")} ↻
         </button>
 
         {/* L'ultima domanda parlava di codice fiscale greco: qui il rimando
@@ -47,13 +49,11 @@ export default function Quiz() {
             alla sezione che racconta a che punto siamo, non a un sito chiuso. */}
         <div className="mt-8 pt-6 border-t border-[#E4EDEC] text-left">
           <p className="text-sm text-[#4A6B75]">
-            L&apos;ultima domanda ti ha incuriosito? L&apos;AFM è il primo passo per comprare
-            in Grecia: stiamo scrivendo una guida gratuita su questo e su altri sei passaggi —
-            permesso edilizio, costi e tasse, procura per comprare da remoto.
+            {t("L'ultima domanda ti ha incuriosito? L'AFM è il primo passo per comprare in Grecia: stiamo scrivendo una guida gratuita su questo e su altri sei passaggi — permesso edilizio, costi e tasse, procura per comprare da remoto.")}
           </p>
           <a href="#terreni"
             className="inline-flex items-center mt-3 mono text-sm text-[#135E73] hover:text-[#0F3440]">
-            A che punto siamo ↓
+            {t("A che punto siamo")} ↓
           </a>
         </div>
       </div>
@@ -70,7 +70,7 @@ export default function Quiz() {
         <span className="mono text-xs text-[#93A9B0] shrink-0">{i + 1}/{QUESTIONS.length}</span>
       </div>
 
-      <p className="display text-2xl text-[#0F3440]">{q.q}</p>
+      <p className="display text-2xl text-[#0F3440]">{t(q.q)}</p>
 
       <div className="mt-5 space-y-2">
         {q.options.map((opt, k) => {
@@ -86,7 +86,7 @@ export default function Quiz() {
           return (
             <button key={k} onClick={() => choose(k)} disabled={picked !== null}
               className={`w-full text-left rounded-2xl border px-4 py-3 transition-colors ${style}`}>
-              <span className="text-[#24424C]">{opt}</span>
+              <span className="text-[#24424C]">{t(opt)}</span>
               {picked !== null && right && <span className="float-right text-[#2E93A6]">✓</span>}
               {picked !== null && chosen && !right && <span className="float-right text-[#C0492F]">✕</span>}
             </button>
@@ -96,10 +96,10 @@ export default function Quiz() {
 
       {picked !== null && (
         <div className="mt-5">
-          <p className="text-sm text-[#4A6B75] leading-relaxed bg-[#F2F7F6] rounded-2xl p-4">{q.why}</p>
+          <p className="text-sm text-[#4A6B75] leading-relaxed bg-[#F2F7F6] rounded-2xl p-4">{t(q.why)}</p>
           <button onClick={next}
             className="mt-4 w-full h-12 rounded-full bg-[#0F3440] hover:bg-[#14495a] text-white mono text-sm tracking-wide transition-colors">
-            {i + 1 >= QUESTIONS.length ? "Vedi il risultato →" : "Avanti →"}
+            {i + 1 >= QUESTIONS.length ? t("Vedi il risultato") : t("Avanti")} →
           </button>
         </div>
       )}

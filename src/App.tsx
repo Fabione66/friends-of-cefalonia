@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { SECTIONS } from "@/data/links";
-import { FACEBOOK_URL, GROUP_MEMBERS, GROUP_MEMBERS_PREFIX, FOUNDER_YEARS, FOUNDER_NAME,
+import { FACEBOOK_URL, GROUP_MEMBERS, GROUP_MEMBERS_PREFIX, FOUNDER_YEARS, FOUNDER_YEARS_CIFRE,
          HERO_PHOTO, HERO_PHOTO_CREDIT, EMAIL_CONTATTO } from "@/data/site";
 import Quiz from "@/components/Quiz";
 import Fauna from "@/components/Fauna";
@@ -11,6 +11,8 @@ import GuidaLibro from "@/components/GuidaLibro";
 import FaunaLocale from "@/components/FaunaLocale";
 import Contatti from "@/components/Contatti";
 import { GALLERY } from "@/data/gallery";
+import { daTradurre, useLingua, ConEnfasi } from "@/i18n";
+import SceltaLingua from "@/components/SceltaLingua";
 
 /* ================= LOGO ================= */
 /* Caretta caretta stilizzata: le tartarughe del porto di Argostoli sono il
@@ -77,15 +79,15 @@ function Reveal({ children, className = "" }: { children: React.ReactNode; class
    tolta insieme a lei: un menu che porta a un'ancora inesistente non fa
    niente quando lo si tocca, e sembra rotto. */
 const NAV = [
-  { href: "#risorse", label: "Risorse" },
-  { href: "#fauna", label: "Fauna" },
-  { href: "#cucina", label: "A tavola" },
-  { href: "#dormire", label: "Dormire" },
-  { href: "#guida", label: "La guida" },
-  ...(GALLERY.length > 0 ? [{ href: "#galleria", label: "Foto" }] : []),
-  { href: "#quiz", label: "Quiz" },
-  { href: "#terreni", label: "Terreni" },
-  { href: "#contatti", label: "Scrivici" },
+  { href: "#risorse", label: daTradurre("Risorse") },
+  { href: "#fauna", label: daTradurre("Fauna") },
+  { href: "#cucina", label: daTradurre("A tavola") },
+  { href: "#dormire", label: daTradurre("Dormire") },
+  { href: "#guida", label: daTradurre("La guida") },
+  ...(GALLERY.length > 0 ? [{ href: "#galleria", label: daTradurre("Foto") }] : []),
+  { href: "#quiz", label: daTradurre("Quiz") },
+  { href: "#terreni", label: daTradurre("Terreni") },
+  { href: "#contatti", label: daTradurre("Scrivici") },
 ];
 
 /* Quanto manca alla fine della pagina. È una riga di due pixel: dice al
@@ -114,14 +116,26 @@ function useAvanzamento() {
   return quota;
 }
 
+/* Il numero degli iscritti è scritto all'italiana («33.000»): nelle altre
+   lingue va riscritto con i loro separatori, altrimenti un inglese legge
+   trentatré. */
+function useIscritti() {
+  const { lingua, t } = useLingua();
+  const numero = Number(GROUP_MEMBERS.replace(/\D/g, ""));
+  const cifra = lingua === "it" || !numero ? GROUP_MEMBERS : numero.toLocaleString(lingua);
+  return GROUP_MEMBERS_PREFIX ? t("oltre {n}", { n: cifra }) : cifra;
+}
+
 function SiteHeader() {
   const [open, setOpen] = useState(false);
+  const { t } = useLingua();
+  const iscritti = useIscritti();
   const quota = useAvanzamento();
 
   return (
     <header className="sticky top-0 z-40 bg-[#FDFDFB]/90 backdrop-blur border-b border-[#E4EDEC]">
-      <div className="max-w-4xl mx-auto px-4 sm:px-5 h-16 flex items-center gap-2 sm:gap-3">
-        <a href="#top" className="flex items-center gap-2 sm:gap-3 shrink-0" aria-label="Torna in cima">
+      <div className="max-w-4xl xl:max-w-6xl mx-auto px-4 sm:px-5 h-16 flex items-center gap-1.5 sm:gap-3">
+        <a href="#top" className="flex items-center gap-2 sm:gap-3 shrink-0" aria-label={t("Torna in cima")}>
           <Mark size={32} />
           {/* Il nome sta su due righe: su una sola, sotto i 430 px, finiva nei
               puntini di sospensione. Le due righe usano i due caratteri già in
@@ -138,36 +152,40 @@ function SiteHeader() {
           </span>
         </a>
 
-        {/* Da lg in su la navigazione sta in linea; sotto entra nel menu. */}
-        <nav className="hidden lg:flex items-center gap-0.5 ml-2">
+        {/* Da xl in su la navigazione sta in linea; sotto entra nel menu. Con il
+            selettore della lingua e le voci tradotte (il tedesco è lungo) a lg
+            non ci stava più. */}
+        <nav className="hidden xl:flex items-center gap-0.5 ml-2">
           {NAV.map((n) => (
             <a key={n.href} href={n.href}
               className="mono text-xs px-2 py-2 whitespace-nowrap rounded-full text-[#4A6B75] hover:text-[#0F3440] hover:bg-[#EFF5F4] transition-colors">
-              {n.label}
+              {t(n.label)}
             </a>
           ))}
         </nav>
 
         <a href={FACEBOOK_URL} target="_blank" rel="noreferrer"
-          aria-label={`Vai al gruppo Facebook, ${GROUP_MEMBERS_PREFIX} ${GROUP_MEMBERS} iscritti`}
-          className="ml-auto shrink-0 group flex items-center gap-2 sm:gap-2.5 rounded-full pl-2 pr-3 sm:pl-3 sm:pr-4 py-2
+          aria-label={t("Vai al gruppo Facebook, {n} iscritti", { n: iscritti })}
+          className="ml-auto shrink-0 group flex items-center gap-1.5 sm:gap-2.5 rounded-full pl-2 pr-2.5 sm:pl-3 sm:pr-4 py-2
                      bg-[#1877F2] text-white shadow-sm
                      hover:bg-[#1668d6] hover:shadow-md hover:-translate-y-px
                      active:translate-y-0 transition-all duration-150">
           <FacebookMark size={22} />
           <span className="leading-tight text-left">
-            <span className="block text-sm font-semibold">Il gruppo</span>
+            <span className="block text-[13px] sm:text-sm font-semibold whitespace-nowrap">{t("Il gruppo")}</span>
             <span className="hidden sm:block mono text-[10px] text-white/75 tracking-wide">
-              {GROUP_MEMBERS_PREFIX && GROUP_MEMBERS_PREFIX + " "}{GROUP_MEMBERS} iscritti
+              {t("{n} iscritti", { n: iscritti })}
             </span>
           </span>
         </a>
 
+        <SceltaLingua />
+
         <button
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
-          aria-label={open ? "Chiudi il menu" : "Apri il menu"}
-          className="lg:hidden shrink-0 w-10 h-10 -mr-1 flex flex-col items-center justify-center gap-[5px] rounded-full hover:bg-[#EFF5F4] transition-colors">
+          aria-label={open ? t("Chiudi il menu") : t("Apri il menu")}
+          className="xl:hidden shrink-0 w-9 sm:w-10 h-10 -mr-1 flex flex-col items-center justify-center gap-[5px] rounded-full hover:bg-[#EFF5F4] transition-colors">
           <span className={`block h-[2px] w-5 bg-[#0F3440] transition-transform duration-200 ${open ? "translate-y-[7px] rotate-45" : ""}`} />
           <span className={`block h-[2px] w-5 bg-[#0F3440] transition-opacity duration-200 ${open ? "opacity-0" : ""}`} />
           <span className={`block h-[2px] w-5 bg-[#0F3440] transition-transform duration-200 ${open ? "-translate-y-[7px] -rotate-45" : ""}`} />
@@ -180,13 +198,13 @@ function SiteHeader() {
       </div>
 
       {open && (
-        <nav className="lg:hidden border-t border-[#E4EDEC] bg-[#FDFDFB]">
+        <nav className="xl:hidden border-t border-[#E4EDEC] bg-[#FDFDFB]">
           <ul className="max-w-4xl mx-auto px-4 py-2">
             {NAV.map((n) => (
               <li key={n.href}>
                 <a href={n.href} onClick={() => setOpen(false)}
                   className="block px-2 py-3 text-[#24424C] border-b border-[#F2F7F6] last:border-0">
-                  {n.label}
+                  {t(n.label)}
                 </a>
               </li>
             ))}
@@ -203,12 +221,13 @@ function SiteHeader() {
    in `site.ts` già prima che la foto sia caricata in `public/foto/`. */
 function HeroVisual() {
   const [mancante, setMancante] = useState(false);
+  const { t } = useLingua();
 
   if (HERO_PHOTO && !mancante) {
     return (
       <figure>
         <div className="relative">
-          <img src={HERO_PHOTO} alt="La spiaggia di Myrtos vista dall'alto, Cefalonia" loading="eager"
+          <img src={HERO_PHOTO} alt={t("La spiaggia di Myrtos vista dall'alto, Cefalonia")} loading="eager"
             onError={() => setMancante(true)}
             className="w-full h-[240px] sm:h-[340px] lg:h-[460px] object-cover rounded-3xl" />
           {/* Il marchio firma la fotografia dall'angolo in basso. La velatura
@@ -225,7 +244,7 @@ function HeroVisual() {
         </div>
         {HERO_PHOTO_CREDIT && (
           <figcaption className="mono text-[10px] text-[#93A9B0] mt-2 text-right">
-            Foto: {HERO_PHOTO_CREDIT}
+            {t("Foto")}: {HERO_PHOTO_CREDIT}
           </figcaption>
         )}
       </figure>
@@ -238,13 +257,17 @@ function HeroVisual() {
                     flex flex-col items-center justify-center gap-3 text-white">
       <Mark size={72} stroke="#FFFFFF" />
       <span className="mono text-[10px] tracking-[.25em] uppercase opacity-70 text-center px-4">
-        Qui va una foto dell&apos;isola
+        {t("Qui va una foto dell'isola")}
       </span>
     </div>
   );
 }
 
 export default function App() {
+  const { lingua, t } = useLingua();
+  const iscritti = useIscritti();
+  /* Gli anni sono scritti in lettere, all'italiana: nelle altre lingue si usa la cifra. */
+  const anni = lingua === "it" ? FOUNDER_YEARS : FOUNDER_YEARS_CIFRE;
   return (
     <div id="top" className="min-h-screen bg-[#FDFDFB] text-[#24424C]">
       <SiteHeader />
@@ -258,9 +281,10 @@ export default function App() {
             testo, cioè resta dentro l'apertura. */}
         <div className="relative grid gap-7 lg:grid-cols-[1.05fr_.95fr] lg:gap-x-12 lg:gap-y-6 lg:items-center">
           <div className="lg:col-start-1 lg:row-start-1">
-            <p className="mono text-xs tracking-[.3em] text-[#2E93A6] uppercase">Isole Ionie · Grecia</p>
+            <p className="mono text-xs tracking-[.3em] text-[#2E93A6] uppercase">{t("Isole Ionie · Grecia")}</p>
             <h1 className="display text-[clamp(34px,4.4vw,56px)] leading-[1.06] mt-3">
-              Tutto quello che serve sapere <em className="not-italic text-[#135E73]">prima di venire</em> a Cefalonia.
+              <ConEnfasi className="not-italic text-[#135E73]"
+                testo={t("Tutto quello che serve sapere <em>prima di venire</em> a Cefalonia.")} />
             </h1>
           </div>
 
@@ -270,29 +294,22 @@ export default function App() {
 
           <div className="lg:col-start-1 lg:row-start-2">
             <p className="text-[#4A6B75] text-base sm:text-lg">
-              Il gruppo è nato dalle fotografie di {FOUNDER_NAME || "chi"} torna su quest&apos;isola
-              da {FOUNDER_YEARS} anni. Intorno a quelle si sono raccolte{" "}
-              {GROUP_MEMBERS_PREFIX && GROUP_MEMBERS_PREFIX + " "}{GROUP_MEMBERS} persone:
-              qualcuna ci vive, molte ci tornano ogni estate, altre devono ancora venirci la prima volta.
+              {t("Il gruppo è nato dalle fotografie di chi torna su quest'isola da {anni} anni. Intorno a quelle si sono raccolte {n} persone: qualcuna ci vive, molte ci tornano ogni estate, altre devono ancora venirci la prima volta.", { anni, n: iscritti })}
             </p>
             <p className="mt-4 text-[#4A6B75] text-base sm:text-lg">
-              Questa pagina raccoglie quello che ci chiedete più spesso: come arrivare, cosa sapere
-              sulle tartarughe, i numeri utili.
+              {t("Questa pagina raccoglie quello che ci chiedete più spesso: come arrivare, cosa sapere sulle tartarughe, i numeri utili.")}
             </p>
             <p className="mt-3 text-sm text-[#93A9B0]">
-              La curano gli amministratori del gruppo Facebook ufficiale
-              <span className="whitespace-nowrap"> Friends of Cefalonia</span>. Per i traghetti
-              segnaliamo la nostra agenzia partner, Ellade Viaggi; gli altri link qui sotto non sono
-              sponsorizzati.
+              {t("La curano gli amministratori del gruppo Facebook ufficiale Friends of Cefalonia. Per i traghetti segnaliamo la nostra agenzia partner, Ellade Viaggi; gli altri link qui sotto non sono sponsorizzati.")}
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
               <a href="#risorse"
                 className="rounded-full h-12 px-7 flex items-center bg-[#0F3440] text-white hover:bg-[#14495a] transition-colors">
-                Le risorse
+                {t("Le risorse")}
               </a>
               <a href="#quiz"
                 className="rounded-full h-12 px-7 flex items-center border border-[#CADEDD] text-[#135E73] hover:border-[#2E93A6] transition-colors">
-                Quanto conosci l&apos;isola?
+                {t("Quanto conosci l'isola?")}
               </a>
             </div>
           </div>
@@ -303,11 +320,10 @@ export default function App() {
 
       {/* ===== RISORSE ===== */}
       <section id="risorse" className="max-w-4xl mx-auto px-5 py-16 scroll-mt-20">
-        <p className="mono text-xs tracking-[.3em] text-[#2E93A6] uppercase">Risorse</p>
-        <h2 className="display text-3xl md:text-4xl mt-2">Link utili, verificati</h2>
+        <p className="mono text-xs tracking-[.3em] text-[#2E93A6] uppercase">{t("Risorse")}</p>
+        <h2 className="display text-3xl md:text-4xl mt-2">{t("Link utili, verificati")}</h2>
         <p className="text-[#4A6B75] mt-2 max-w-xl text-sm">
-          Orari e tratte cambiano di stagione: usa questi come punto di partenza e conferma sempre
-          sul sito ufficiale prima di prenotare.
+          {t("Orari e tratte cambiano di stagione: usa questi come punto di partenza e conferma sempre sul sito ufficiale prima di prenotare.")}
         </p>
 
         <div className="mt-10 space-y-12">
@@ -318,8 +334,8 @@ export default function App() {
               <div id={s.id} className="flex items-start gap-3 scroll-mt-24">
                 <span className="text-2xl leading-none mt-0.5" aria-hidden>{s.icon}</span>
                 <div className="flex-1 min-w-0">
-                  <h3 className="display text-2xl">{s.title}</h3>
-                  <p className="text-[#4A6B75] text-sm mt-1.5 max-w-2xl">{s.intro}</p>
+                  <h3 className="display text-2xl">{t(s.title)}</h3>
+                  <p className="text-[#4A6B75] text-sm mt-1.5 max-w-2xl">{t(s.intro)}</p>
                   {s.partner && (
                     <div className="mt-5 rounded-2xl border-2 border-[#D9A441]/60 bg-[#FDF8EE] p-5 sm:p-6 flex flex-col sm:flex-row gap-5 sm:items-center">
                       <a href={s.partner.url} target="_blank" rel="noreferrer" className="shrink-0">
@@ -328,14 +344,14 @@ export default function App() {
                       </a>
                       <div className="min-w-0">
                         <p className="mono text-[11px] tracking-[.25em] text-[#B07F22] uppercase">
-                          {s.partner.title}
+                          {t(s.partner.title)}
                         </p>
                         <p className="display text-xl mt-1 text-[#0F3440]">{s.partner.name}</p>
-                        <p className="text-sm text-[#4A6B75] mt-1">{s.partner.note}</p>
+                        <p className="text-sm text-[#4A6B75] mt-1">{t(s.partner.note)}</p>
                         <div className="mt-3 flex flex-wrap gap-2.5">
                           <a href={`tel:${s.partner.phone.replace(/\s/g, "")}`}
                             className="rounded-full h-10 px-5 flex items-center border border-[#D9A441] text-[#0F3440] hover:bg-[#D9A441]/15 transition-colors text-sm">
-                            Tel. {s.partner.phone}
+                            {t("Tel.")} {s.partner.phone}
                           </a>
                           <a href={s.partner.url} target="_blank" rel="noreferrer"
                             className="rounded-full h-10 px-5 flex items-center bg-[#0F3440] text-white hover:bg-[#14495a] transition-colors text-sm">
@@ -351,9 +367,9 @@ export default function App() {
                         <a href={l.url} target="_blank" rel="noreferrer"
                           className="block rounded-2xl border border-[#E4EDEC] hover:border-[#2E93A6] bg-white p-4 transition-colors group">
                           <span className="font-medium text-[#0F3440] group-hover:text-[#135E73]">
-                            {l.name} <span className="text-[#93A9B0] font-normal">↗</span>
+                            {t(l.name)} <span className="text-[#93A9B0] font-normal">↗</span>
                           </span>
-                          <span className="block text-sm text-[#4A6B75] mt-1">{l.note}</span>
+                          <span className="block text-sm text-[#4A6B75] mt-1">{t(l.note)}</span>
                         </a>
                       </li>
                     ))}
@@ -392,24 +408,19 @@ export default function App() {
                 terra, e Capra Ionia prende il nome da loro. */}
             <Fauna kind="capre" tone="#B8892C" />
             <div className="relative">
-            <p className="mono text-xs tracking-[.3em] text-[#B8892C] uppercase">Succede spesso</p>
+            <p className="mono text-xs tracking-[.3em] text-[#B8892C] uppercase">{t("Succede spesso")}</p>
             <h3 className="display text-2xl md:text-3xl mt-2 text-[#0F3440]">
-              Vieni una settimana, e cominci a guardare i cartelli «πωλείται»
+              {t("Vieni una settimana, e cominci a guardare i cartelli «πωλείται»")}
             </h3>
             <p className="text-[#4A6B75] mt-3 max-w-2xl">
-              Capita a molti nel gruppo: si torna una seconda volta, poi una terza, e a un certo
-              punto ci si chiede quanto costerebbe un pezzo di terra qui. La risposta, spesso, è
-              meno di quanto si immagini — a Cefalonia ci sono terreni edificabili sotto i
-              50.000 €. Il difficile non è il prezzo: è la burocrazia greca.
+              {t("Capita a molti nel gruppo: si torna una seconda volta, poi una terza, e a un certo punto ci si chiede quanto costerebbe un pezzo di terra qui. La risposta, spesso, è meno di quanto si immagini — a Cefalonia ci sono terreni edificabili sotto i 50.000 €. Il difficile non è il prezzo: è la burocrazia greca.")}
             </p>
             <p className="text-[#4A6B75] mt-3 max-w-2xl">
-              Per quello stiamo mettendo in piedi un portale dedicato: annunci ordinati per €/m²,
-              una mappa dell&apos;isola e guide in italiano sulla burocrazia greca. Non è ancora
-              online — ci stiamo lavorando.
+              {t("Per quello stiamo mettendo in piedi un portale dedicato: annunci ordinati per €/m², una mappa dell'isola e guide in italiano sulla burocrazia greca. Non è ancora online — ci stiamo lavorando.")}
             </p>
             <a href="#terreni"
               className="inline-flex items-center h-12 px-7 mt-6 rounded-full bg-[#0F3440] text-white hover:bg-[#14495a] transition-colors">
-              Che cosa stiamo preparando ↓
+              {t("Che cosa stiamo preparando")} ↓
             </a>
             </div>
           </div>
@@ -420,10 +431,10 @@ export default function App() {
       <section id="quiz" className="relative overflow-hidden bg-[#0F3440] py-16 scroll-mt-16">
         <Fauna kind="tartarughe" tone="#7FC3C9" />
         <div className="relative max-w-xl mx-auto px-5">
-          <p className="mono text-xs tracking-[.3em] text-[#D9A441] uppercase">Quiz</p>
-          <h2 className="display text-3xl md:text-4xl mt-2 text-white">Quanto conosci Cefalonia?</h2>
+          <p className="mono text-xs tracking-[.3em] text-[#D9A441] uppercase">{t("Quiz")}</p>
+          <h2 className="display text-3xl md:text-4xl mt-2 text-white">{t("Quanto conosci Cefalonia?")}</h2>
           <p className="text-[#A9CDCF] mt-2 text-sm">
-            Otto domande. Dopo ognuna ti diciamo il perché, così qualcosa te la porti via comunque.
+            {t("Otto domande. Dopo ognuna ti diciamo il perché, così qualcosa te la porti via comunque.")}
           </p>
           <div className="mt-8 bg-[#FDFDFB] rounded-3xl p-6 md:p-8">
             <Quiz />
@@ -441,16 +452,15 @@ export default function App() {
             <div className="relative flex flex-col md:flex-row items-center gap-6">
             <Mark size={64} stroke="#FFFFFF" />
             <div className="flex-1 text-center md:text-left">
-              <h3 className="display text-2xl">Il gruppo è fatto di fotografie</h3>
+              <h3 className="display text-2xl">{t("Il gruppo è fatto di fotografie")}</h3>
               <p className="text-sm text-[#D8ECEC] mt-1">
-                Spiagge, calette, luci del mattino, pubblicate da chi l&apos;isola la frequenta
-                da {FOUNDER_YEARS} anni. Nessun testo, nessun annuncio: solo Cefalonia.
+                {t("Spiagge, calette, luci del mattino, pubblicate da chi l'isola la frequenta da {anni} anni. Nessun testo, nessun annuncio: solo Cefalonia.", { anni })}
               </p>
             </div>
             <a href={FACEBOOK_URL} target="_blank" rel="noreferrer"
               className="rounded-full h-12 px-7 flex items-center gap-2.5 bg-white text-[#1877F2] hover:bg-[#EFF5F4] font-semibold transition-colors shrink-0">
               <FacebookMark size={20} />
-              Entra nel gruppo
+              {t("Entra nel gruppo")}
             </a>
             </div>
           </div>
@@ -466,28 +476,23 @@ export default function App() {
           <div className="relative overflow-hidden rounded-3xl bg-[#0F3440] text-white p-8 md:p-10">
             <Fauna kind="capre" tone="#D9A441" />
             <div className="relative">
-            <p className="mono text-xs tracking-[.3em] text-[#D9A441] uppercase">In costruzione</p>
+            <p className="mono text-xs tracking-[.3em] text-[#D9A441] uppercase">{t("In costruzione")}</p>
             <h3 className="display text-2xl md:text-3xl mt-2">
-              Opportunità immobiliari: stiamo costruendo il portale
+              {t("Opportunità immobiliari: stiamo costruendo il portale")}
             </h3>
             <p className="text-[#A9CDCF] mt-3 max-w-2xl">
-              Terreni edificabili, case e appartamenti a Cefalonia, raccolti in un posto solo e
-              ordinati per prezzo al metro quadro — il modo più onesto di confrontarli. Accanto
-              agli annunci stiamo scrivendo le guide sulla burocrazia greca in italiano: codice
-              fiscale, permesso edilizio, costi, tasse, procura per comprare da remoto.
+              {t("Terreni edificabili, case e appartamenti a Cefalonia, raccolti in un posto solo e ordinati per prezzo al metro quadro — il modo più onesto di confrontarli. Accanto agli annunci stiamo scrivendo le guide sulla burocrazia greca in italiano: codice fiscale, permesso edilizio, costi, tasse, procura per comprare da remoto.")}
             </p>
             <p className="text-[#A9CDCF] mt-3 max-w-2xl">
-              Ci stiamo lavorando anche come applicazione, per seguire le ricerche dal telefono.
-              Al momento è un cantiere: preferiamo aprirlo quando gli annunci saranno verificati
-              uno per uno, piuttosto che pubblicare una vetrina a metà.
+              {t("Ci stiamo lavorando anche come applicazione, per seguire le ricerche dal telefono. Al momento è un cantiere: preferiamo aprirlo quando gli annunci saranno verificati uno per uno, piuttosto che pubblicare una vetrina a metà.")}
             </p>
             <div className="mt-7 flex flex-col sm:flex-row sm:items-center gap-3">
               <span className="inline-flex items-center gap-2.5 h-11 px-5 rounded-full border border-dashed border-[#D9A441]/70 text-[#D9A441] mono text-xs tracking-[.2em] uppercase self-start">
                 <span className="w-2 h-2 rounded-full bg-[#D9A441] animate-pulse" aria-hidden="true" />
-                Lavori in corso
+                {t("Lavori in corso")}
               </span>
               <p className="text-sm text-[#7FA6B0]">
-                Nessuna data promessa: quando apre lo diciamo qui e nel gruppo.
+                {t("Nessuna data promessa: quando apre lo diciamo qui e nel gruppo.")}
               </p>
             </div>
             </div>
@@ -505,20 +510,14 @@ export default function App() {
             <span className="display text-lg text-white tracking-wide">FRIENDS OF CEFALONIA</span>
           </div>
           <p className="text-sm mt-4">
-            Scrivici:{" "}
+            {t("Scrivici")}:{" "}
             <a href={`mailto:${EMAIL_CONTATTO}`}
               className="text-white underline decoration-[#D9A441] underline-offset-4 hover:text-[#D9A441] transition-colors">
               {EMAIL_CONTATTO}
             </a>
           </p>
           <p className="text-xs mt-4 leading-relaxed max-w-2xl">
-            Pagina informativa curata dagli amministratori del gruppo Facebook Friends of
-            Cefalonia. I link portano a siti di terzi,
-            di cui non controlliamo i contenuti; orari, tratte e tariffe vanno sempre verificati
-            alla fonte. Ellade Viaggi, indicata per i traghetti, è
-            la nostra agenzia partner; gli altri servizi elencati non ci pagano e non ci sono link
-            affiliati. I portali in costruzione, per prenotare e per gli immobili, sono
-            progetti nostri, come la guida di Cefalonia in vendita su Amazon.
+            {t("Pagina informativa curata dagli amministratori del gruppo Facebook Friends of Cefalonia. I link portano a siti di terzi, di cui non controlliamo i contenuti; orari, tratte e tariffe vanno sempre verificati alla fonte. Ellade Viaggi, indicata per i traghetti, è la nostra agenzia partner; gli altri servizi elencati non ci pagano e non ci sono link affiliati. I portali in costruzione, per prenotare e per gli immobili, sono progetti nostri, come la guida di Cefalonia in vendita su Amazon.")}
           </p>
         </div>
       </footer>

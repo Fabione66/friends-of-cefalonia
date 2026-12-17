@@ -1,0 +1,3 @@
+Bandiere del selettore della lingua, dal pacchetto "flag-icons" (licenza MIT,
+https://github.com/lipis/flag-icons). Quella spagnola è semplificata senza
+stemma: a 20 pixel lo stemma non si vede e pesava 80 KB.

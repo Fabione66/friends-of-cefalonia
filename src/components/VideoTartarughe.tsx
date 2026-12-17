@@ -1,5 +1,6 @@
 import { useState } from "react";
 import Fauna from "@/components/Fauna";
+import { useLingua } from "@/i18n";
 import { VIDEO_TARTARUGHE, VIDEO_TARTARUGHE_POSTER, VIDEO_TARTARUGHE_CREDIT } from "@/data/site";
 
 /**
@@ -16,6 +17,7 @@ import { VIDEO_TARTARUGHE, VIDEO_TARTARUGHE_POSTER, VIDEO_TARTARUGHE_CREDIT } fr
  */
 export default function VideoTartarughe() {
   const [mancante, setMancante] = useState(false);
+  const { t } = useLingua();
   const fermo = typeof window !== "undefined" &&
     window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 
@@ -42,9 +44,9 @@ export default function VideoTartarughe() {
           <div aria-hidden="true" className="caustics absolute inset-0 opacity-70" />
           <Fauna kind="tartarughe" tone="#FFFFFF" />
           <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 text-white/80 px-6 text-center">
-            <span className="mono text-[10px] tracking-[.25em] uppercase">Qui va un video del porto</span>
+            <span className="mono text-[10px] tracking-[.25em] uppercase">{t("Qui va un video del porto")}</span>
             <span className="text-xs text-white/55 max-w-xs">
-              Basta caricarlo in public/video/ e compare al posto di questa scena.
+              {t("Basta caricarlo in public/video/ e compare al posto di questa scena.")}
             </span>
           </div>
         </div>

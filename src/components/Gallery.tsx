@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { GALLERY } from "@/data/gallery";
+import { useLingua } from "@/i18n";
 
 /**
  * Galleria delle fotografie del gruppo.
@@ -12,6 +13,7 @@ import { GALLERY } from "@/data/gallery";
  */
 export default function Gallery() {
   const [aperta, setAperta] = useState<number | null>(null);
+  const { t } = useLingua();
 
   const chiudi = useCallback(() => setAperta(null), []);
   const scorri = useCallback((passo: number) => {
@@ -44,11 +46,10 @@ export default function Gallery() {
 
   return (
     <section id="galleria" className="max-w-4xl mx-auto px-5 py-16 scroll-mt-20">
-      <p className="mono text-xs tracking-[.3em] text-[#2E93A6] uppercase">Galleria</p>
-      <h2 className="display text-3xl md:text-4xl mt-2">L&apos;isola, fotografata</h2>
+      <p className="mono text-xs tracking-[.3em] text-[#2E93A6] uppercase">{t("Galleria")}</p>
+      <h2 className="display text-3xl md:text-4xl mt-2">{t("L'isola, fotografata")}</h2>
       <p className="text-[#4A6B75] mt-2 max-w-xl text-sm">
-        Scatti degli amministratori e dei membri del gruppo. Portano il nostro marchio:
-        si possono guardare e condividere, non rivendere.
+        {t("Scatti degli amministratori e dei membri del gruppo. Portano il nostro marchio: si possono guardare e condividere, non rivendere.")}
       </p>
 
       {/* Colonne invece di una griglia: le foto tengono le loro proporzioni,
@@ -57,7 +58,7 @@ export default function Gallery() {
       <div className="mt-8 [column-count:2] md:[column-count:3] [column-gap:14px]">
         {GALLERY.map((s, i) => (
           <button key={s.file} onClick={() => setAperta(i)}
-            aria-label={s.alt ? `Apri: ${s.alt}` : `Apri la fotografia ${i + 1} di ${GALLERY.length}`}
+            aria-label={s.alt ? `${t("Apri")}: ${s.alt}` : t("Apri la fotografia {n} di {tot}", { n: i + 1, tot: GALLERY.length })}
             className="shot block w-full mb-3.5 break-inside-avoid overflow-hidden rounded-2xl
                        bg-[#EFF5F4] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2E93A6]">
             <img src={s.mini} alt={s.alt} width={s.w} height={s.h} loading="lazy" decoding="async"
@@ -67,7 +68,7 @@ export default function Gallery() {
       </div>
 
       {foto && (
-        <div role="dialog" aria-modal="true" aria-label={foto.alt || "Fotografia"}
+        <div role="dialog" aria-modal="true" aria-label={foto.alt || t("Fotografia")}
           onClick={chiudi}
           className="fixed inset-0 z-50 bg-[#0B2630]/95 backdrop-blur-sm flex flex-col items-center justify-center p-4 sm:p-8">
           <img src={foto.file} alt={foto.alt} width={foto.w} height={foto.h}
@@ -79,16 +80,16 @@ export default function Gallery() {
           )}
 
           <div className="mt-5 flex items-center gap-3" onClick={(e) => e.stopPropagation()}>
-            <button onClick={() => scorri(-1)} aria-label="Fotografia precedente"
+            <button onClick={() => scorri(-1)} aria-label={t("Fotografia precedente")}
               className="w-11 h-11 rounded-full border border-white/25 text-white hover:bg-white/10 transition-colors">←</button>
             <span className="mono text-[11px] text-[#A9CDCF] tabular-nums w-16 text-center">
               {aperta! + 1} / {GALLERY.length}
             </span>
-            <button onClick={() => scorri(1)} aria-label="Fotografia successiva"
+            <button onClick={() => scorri(1)} aria-label={t("Fotografia successiva")}
               className="w-11 h-11 rounded-full border border-white/25 text-white hover:bg-white/10 transition-colors">→</button>
           </div>
 
-          <button onClick={chiudi} aria-label="Chiudi"
+          <button onClick={chiudi} aria-label={t("Chiudi")}
             className="absolute top-4 right-4 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white text-xl transition-colors">
             ×
           </button>
