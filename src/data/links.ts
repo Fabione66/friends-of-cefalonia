@@ -3,7 +3,24 @@
  * dove l'informazione cambia (orari, tratte) il testo lo dichiara.
  */
 export type Link = { name: string; url: string; note: string };
-export type Section = { id: string; icon: string; title: string; intro: string; links: Link[] };
+/** Agenzia di riferimento: ha un riquadro suo, con logo e telefono, sopra ai link. */
+export type Partner = {
+  name: string;
+  logo: string;
+  title: string;
+  note: string;
+  phone: string;
+  url: string;
+  urlLabel: string;
+};
+export type Section = {
+  id: string;
+  icon: string;
+  title: string;
+  intro: string;
+  partner?: Partner;
+  links: Link[];
+};
 
 export const SECTIONS: Section[] = [
   {
@@ -11,28 +28,17 @@ export const SECTIONS: Section[] = [
     icon: "⛴",
     title: "Arrivare dall'Italia",
     intro:
-      "Non c'è un modo solo, e quello più comodo dipende da dove parti e se porti l'auto in Grecia.",
+      "Il traghetto diretto Bari – Sami (circa 14 ore) ora c'è tutto l'anno, con Superfast Ferries. In alternativa si arriva a Patrasso (da Venezia, Ancona o Bari) e da lì a Sami, oppure a Igoumenitsa, che ha più partenze dall'Italia: da lì si prosegue in auto fino ad Astakos (traghetto per Sami) o fino a Vasiliki, sull'isola di Lefkada (traghetto per Fiskardo, da giugno a ottobre). Dal Peloponneso la traversata più breve è Kyllini – Poros, circa 1 ora e 30, tutti i giorni dell'anno; Patrasso – Sami, circa 3 ore, parte anch'essa ogni giorno. Orari e periodi cambiano ogni anno: per quelli aggiornati c'è l'agenzia qui sotto.",
+    partner: {
+      name: "Ellade Viaggi",
+      logo: "/foto/logo-ellade-viaggi.jpg",
+      title: "Orari aggiornati e prenotazioni online",
+      note: "Agenzia specializzata nei traghetti per la Grecia, compresi quelli per Cefalonia.",
+      phone: "0836 801578",
+      url: "https://www.elladetraghetti.it",
+      urlLabel: "www.elladetraghetti.it",
+    },
     links: [
-      {
-        name: "Ferryhopper",
-        url: "https://www.ferryhopper.com/it/traghetti/grecia/cefalonia",
-        note: "Confronta tutte le tratte per Cefalonia in un colpo solo. Il punto di partenza più semplice.",
-      },
-      {
-        name: "Levante Ferries — Kyllini › Poros",
-        url: "https://www.levanteferries.com/en/routes/kyllini-poros/",
-        note: "La traversata più breve per l'isola: circa 1 ora e 30 dal Peloponneso.",
-      },
-      {
-        name: "Ferries.gr — Patrasso e Kyllini",
-        url: "https://www.ferries.gr/en/ferry-routes/kilinipatras-cefalonia/",
-        note: "Da Patrasso a Sami c'è una corsa al giorno, circa 3 ore e mezza.",
-      },
-      {
-        name: "Anek Lines Italia",
-        url: "https://anekitalia.com/it/traghetti-grecia/",
-        note: "Traghetti dall'Italia: da Ancona si arriva a Igoumenitsa in 17–18 ore, a Patrasso in circa 22.",
-      },
       {
         name: "Aeroporto di Cefalonia (EFL)",
         url: "https://www.efl-airport.gr/en/flight-list",

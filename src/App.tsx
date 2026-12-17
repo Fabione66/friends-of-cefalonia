@@ -7,6 +7,7 @@ import Fauna from "@/components/Fauna";
 import Gallery from "@/components/Gallery";
 import Cucina from "@/components/Cucina";
 import Dormire from "@/components/Dormire";
+import GuidaLibro from "@/components/GuidaLibro";
 import FaunaLocale from "@/components/FaunaLocale";
 import Contatti from "@/components/Contatti";
 import { GALLERY } from "@/data/gallery";
@@ -80,6 +81,7 @@ const NAV = [
   { href: "#fauna", label: "Fauna" },
   { href: "#cucina", label: "A tavola" },
   { href: "#dormire", label: "Dormire" },
+  { href: "#guida", label: "La guida" },
   ...(GALLERY.length > 0 ? [{ href: "#galleria", label: "Foto" }] : []),
   { href: "#quiz", label: "Quiz" },
   { href: "#terreni", label: "Terreni" },
@@ -279,8 +281,9 @@ export default function App() {
             </p>
             <p className="mt-3 text-sm text-[#93A9B0]">
               La curano gli amministratori del gruppo Facebook ufficiale
-              <span className="whitespace-nowrap"> Friends of Cefalonia</span>. Nessun link qui sotto è
-              sponsorizzato: non prendiamo commissioni da traghetti, alloggi o servizi.
+              <span className="whitespace-nowrap"> Friends of Cefalonia</span>. Per i traghetti
+              segnaliamo la nostra agenzia partner, Ellade Viaggi; gli altri link qui sotto non sono
+              sponsorizzati.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
               <a href="#risorse"
@@ -317,6 +320,31 @@ export default function App() {
                 <div className="flex-1 min-w-0">
                   <h3 className="display text-2xl">{s.title}</h3>
                   <p className="text-[#4A6B75] text-sm mt-1.5 max-w-2xl">{s.intro}</p>
+                  {s.partner && (
+                    <div className="mt-5 rounded-2xl border-2 border-[#D9A441]/60 bg-[#FDF8EE] p-5 sm:p-6 flex flex-col sm:flex-row gap-5 sm:items-center">
+                      <a href={s.partner.url} target="_blank" rel="noreferrer" className="shrink-0">
+                        <img src={s.partner.logo} alt={`Logo ${s.partner.name}`} loading="lazy"
+                          className="w-48 sm:w-44 rounded-xl" />
+                      </a>
+                      <div className="min-w-0">
+                        <p className="mono text-[11px] tracking-[.25em] text-[#B07F22] uppercase">
+                          {s.partner.title}
+                        </p>
+                        <p className="display text-xl mt-1 text-[#0F3440]">{s.partner.name}</p>
+                        <p className="text-sm text-[#4A6B75] mt-1">{s.partner.note}</p>
+                        <div className="mt-3 flex flex-wrap gap-2.5">
+                          <a href={`tel:${s.partner.phone.replace(/\s/g, "")}`}
+                            className="rounded-full h-10 px-5 flex items-center border border-[#D9A441] text-[#0F3440] hover:bg-[#D9A441]/15 transition-colors text-sm">
+                            Tel. {s.partner.phone}
+                          </a>
+                          <a href={s.partner.url} target="_blank" rel="noreferrer"
+                            className="rounded-full h-10 px-5 flex items-center bg-[#0F3440] text-white hover:bg-[#14495a] transition-colors text-sm">
+                            {s.partner.urlLabel} <span className="ml-1.5" aria-hidden>↗</span>
+                          </a>
+                        </div>
+                      </div>
+                    </div>
+                  )}
                   <ul className="mt-5 space-y-2.5">
                     {s.links.map((l) => (
                       <li key={l.url}>
@@ -339,6 +367,9 @@ export default function App() {
           ))}
         </div>
       </section>
+
+      {/* ===== LA GUIDA SU AMAZON ===== */}
+      <GuidaLibro />
 
       {/* ===== FAUNA ===== */}
       <FaunaLocale />
@@ -484,9 +515,10 @@ export default function App() {
             Pagina informativa curata dagli amministratori del gruppo Facebook Friends of
             Cefalonia. I link portano a siti di terzi,
             di cui non controlliamo i contenuti; orari, tratte e tariffe vanno sempre verificati
-            alla fonte. Nessuno dei servizi elencati ci paga: non ci sono link affiliati né
-            sponsorizzazioni. I portali in costruzione, per prenotare e per gli immobili, sono
-            progetti nostri.
+            alla fonte. Ellade Viaggi, indicata per i traghetti, è
+            la nostra agenzia partner; gli altri servizi elencati non ci pagano e non ci sono link
+            affiliati. I portali in costruzione, per prenotare e per gli immobili, sono
+            progetti nostri, come la guida di Cefalonia in vendita su Amazon.
           </p>
         </div>
       </footer>
