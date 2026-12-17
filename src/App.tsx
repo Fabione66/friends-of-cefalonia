@@ -6,6 +6,7 @@ import Quiz from "@/components/Quiz";
 import Fauna from "@/components/Fauna";
 import Gallery from "@/components/Gallery";
 import Cucina from "@/components/Cucina";
+import Dormire from "@/components/Dormire";
 import FaunaLocale from "@/components/FaunaLocale";
 import Contatti from "@/components/Contatti";
 import { GALLERY } from "@/data/gallery";
@@ -78,6 +79,7 @@ const NAV = [
   { href: "#risorse", label: "Risorse" },
   { href: "#fauna", label: "Fauna" },
   { href: "#cucina", label: "A tavola" },
+  { href: "#dormire", label: "Dormire" },
   ...(GALLERY.length > 0 ? [{ href: "#galleria", label: "Foto" }] : []),
   { href: "#quiz", label: "Quiz" },
   { href: "#terreni", label: "Terreni" },
@@ -135,10 +137,10 @@ function SiteHeader() {
         </a>
 
         {/* Da lg in su la navigazione sta in linea; sotto entra nel menu. */}
-        <nav className="hidden lg:flex items-center gap-1 ml-4">
+        <nav className="hidden lg:flex items-center gap-0.5 ml-2">
           {NAV.map((n) => (
             <a key={n.href} href={n.href}
-              className="mono text-xs px-3 py-2 rounded-full text-[#4A6B75] hover:text-[#0F3440] hover:bg-[#EFF5F4] transition-colors">
+              className="mono text-xs px-2 py-2 whitespace-nowrap rounded-full text-[#4A6B75] hover:text-[#0F3440] hover:bg-[#EFF5F4] transition-colors">
               {n.label}
             </a>
           ))}
@@ -344,6 +346,9 @@ export default function App() {
       {/* ===== A TAVOLA ===== */}
       <Cucina />
 
+      {/* ===== DORMIRE E PRENOTARE ===== */}
+      <Dormire />
+
       {/* ===== GALLERIA ===== */}
       {/* Si toglie di mezzo da sola finché nessuno ha caricato fotografie. */}
       <Gallery />
@@ -480,7 +485,8 @@ export default function App() {
             Cefalonia. I link portano a siti di terzi,
             di cui non controlliamo i contenuti; orari, tratte e tariffe vanno sempre verificati
             alla fonte. Nessuno dei servizi elencati ci paga: non ci sono link affiliati né
-            sponsorizzazioni.
+            sponsorizzazioni. I portali in costruzione, per prenotare e per gli immobili, sono
+            progetti nostri.
           </p>
         </div>
       </footer>
