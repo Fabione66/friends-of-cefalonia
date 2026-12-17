@@ -101,4 +101,4 @@ export type ServizioModulo =
   | { servizio: "formspree"; id: string }
   | { servizio: "web3forms"; chiave: string };
 
-export const MODULO: ServizioModulo | null = { servizio: "formspree", id: "meajdggo" };
+export const MODULO: ServizioModulo | null = { servizio: "web3forms", chiave: "3432f15d-6d17-4fad-9904-d0c561e580ba" };
