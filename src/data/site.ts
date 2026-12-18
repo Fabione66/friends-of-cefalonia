@@ -52,7 +52,7 @@ export const HERO_PHOTO_CREDIT = "";
  * connessione di un'isola.
  */
 export const VIDEO_TARTARUGHE = "video/tartarughe.mp4";
-export const VIDEO_TARTARUGHE_POSTER = "";
+export const VIDEO_TARTARUGHE_POSTER = "video/tartarughe-poster.jpg";
 export const VIDEO_TARTARUGHE_CREDIT = "";
 
 /**

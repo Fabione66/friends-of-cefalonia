@@ -34,7 +34,10 @@ export default function VideoTartarughe() {
           loop
           autoPlay={!fermo}
           preload="metadata"
-          className="w-full h-auto max-h-[520px] object-cover block"
+          /* Né larghezza piena né ritaglio: il video può essere verticale (girato
+             col telefono) o orizzontale, e così sta intero in tutti e due i casi,
+             centrato sul fondo scuro del riquadro. */
+          className="block mx-auto w-auto max-w-full h-auto max-h-[560px]"
         />
       ) : (
         /* La scena di riserva: il fondo del porto visto da sotto il pelo
