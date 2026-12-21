@@ -13,6 +13,7 @@ import Contatti from "@/components/Contatti";
 import { GALLERY } from "@/data/gallery";
 import { daTradurre, useLingua, ConEnfasi } from "@/i18n";
 import SceltaLingua from "@/components/SceltaLingua";
+import VisiteRiservate from "@/components/VisiteRiservate";
 
 /* ================= LOGO ================= */
 /* Caretta caretta stilizzata: le tartarughe del porto di Argostoli sono il
@@ -134,6 +135,7 @@ function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-40 bg-[#FDFDFB]/90 backdrop-blur border-b border-[#E4EDEC]">
+      <VisiteRiservate />
       <div className="max-w-4xl xl:max-w-6xl mx-auto px-4 sm:px-5 h-16 flex items-center gap-1.5 sm:gap-3">
         <a href="#top" className="flex items-center gap-2 sm:gap-3 shrink-0" aria-label={t("Torna in cima")}>
           <Mark size={32} />
