@@ -60,7 +60,7 @@ export default function Musica() {
     }
   };
 
-  const testo = suona ? t("Ferma la musica") : t("Ascolta Cefalonia");
+  const testo = suona ? t("Ferma la musica") : t("Canzone di Cefalonia");
 
   return (
     <>
