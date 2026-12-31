@@ -13,6 +13,7 @@ import Contatti from "@/components/Contatti";
 import { GALLERY } from "@/data/gallery";
 import { daTradurre, useLingua, ConEnfasi } from "@/i18n";
 import SceltaLingua from "@/components/SceltaLingua";
+import MiPiace from "@/components/MiPiace";
 import Musica from "@/components/Musica";
 import VisiteRiservate from "@/components/VisiteRiservate";
 
@@ -315,6 +316,7 @@ export default function App() {
                 {t("Quanto conosci l'isola?")}
               </a>
             </div>
+            <MiPiace />
           </div>
         </div>
       </section>

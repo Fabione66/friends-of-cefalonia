@@ -51,8 +51,10 @@ export default function VisiteRiservate() {
     if (!acceso) return;
     let attivo = true;
     /* Il parametro evita che resti in memoria per ore un vecchio rifiuto, per
-       esempio se l'opzione su GoatCounter viene attivata dopo. */
-    fetch(`${GOATCOUNTER}/counter/TOTAL.json?v=${Date.now()}`)
+       esempio se l'opzione su GoatCounter viene attivata dopo.
+       Si legge la pagina «/», l'unica del sito, e non TOTAL: quello somma anche
+       gli eventi, cioè i «Mi piace». */
+    fetch(`${GOATCOUNTER}/counter/${encodeURIComponent("/")}.json?v=${Date.now()}`)
       .then(async (r) => {
         if (r.status === 404) return "0";
         if (!r.ok) throw new Error(String(r.status));
