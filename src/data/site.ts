@@ -104,3 +104,7 @@ export type ServizioModulo =
   | { servizio: "web3forms"; chiave: string };
 
 export const MODULO: ServizioModulo | null = { servizio: "web3forms", chiave: "3432f15d-6d17-4fad-9904-d0c561e580ba" };
+
+/** La canzone di sottofondo, scritta da Fabio: parte solo se il visitatore
+    tocca il pulsante. Lasciando la stringa vuota, il pulsante sparisce. */
+export const CANZONE = "/audio/cefalonia.mp3";

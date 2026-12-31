@@ -13,6 +13,7 @@ import Contatti from "@/components/Contatti";
 import { GALLERY } from "@/data/gallery";
 import { daTradurre, useLingua, ConEnfasi } from "@/i18n";
 import SceltaLingua from "@/components/SceltaLingua";
+import Musica from "@/components/Musica";
 import VisiteRiservate from "@/components/VisiteRiservate";
 
 /* ================= LOGO ================= */
@@ -523,6 +524,7 @@ export default function App() {
           </p>
         </div>
       </footer>
+      <Musica />
     </div>
   );
 }
