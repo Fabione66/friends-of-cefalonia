@@ -138,7 +138,7 @@ function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 bg-[#FDFDFB]/90 backdrop-blur border-b border-[#E4EDEC]">
       <VisiteRiservate />
-      <div className="max-w-4xl xl:max-w-6xl mx-auto px-4 sm:px-5 h-16 flex items-center gap-1.5 sm:gap-3">
+      <div className="max-w-4xl xl:max-w-6xl mx-auto px-3 sm:px-5 h-16 flex items-center gap-1 sm:gap-3">
         <a href="#top" className="flex items-center gap-2 sm:gap-3 shrink-0" aria-label={t("Torna in cima")}>
           <Mark size={32} />
           {/* Il nome sta su due righe: su una sola, sotto i 430 px, finiva nei
@@ -159,10 +159,10 @@ function SiteHeader() {
         {/* Da xl in su la navigazione sta in linea; sotto entra nel menu. Con il
             selettore della lingua e le voci tradotte (il tedesco è lungo) a lg
             non ci stava più. */}
-        <nav className="hidden xl:flex items-center gap-0.5 ml-2">
+        <nav className="hidden xl:flex items-center gap-0.5">
           {NAV.map((n) => (
             <a key={n.href} href={n.href}
-              className="mono text-xs px-2 py-2 whitespace-nowrap rounded-full text-[#4A6B75] hover:text-[#0F3440] hover:bg-[#EFF5F4] transition-colors">
+              className="mono text-xs px-1.5 py-2 whitespace-nowrap rounded-full text-[#4A6B75] hover:text-[#0F3440] hover:bg-[#EFF5F4] transition-colors">
               {t(n.label)}
             </a>
           ))}
@@ -170,12 +170,13 @@ function SiteHeader() {
 
         <a href={FACEBOOK_URL} target="_blank" rel="noreferrer"
           aria-label={t("Vai al gruppo Facebook, {n} iscritti", { n: iscritti })}
-          className="ml-auto shrink-0 group flex items-center gap-1.5 sm:gap-2.5 rounded-full pl-2 pr-2.5 sm:pl-3 sm:pr-4 py-2
+          className="ml-auto shrink-0 group flex items-center gap-1.5 sm:gap-2.5 rounded-full pl-2 pr-2.5 max-[385px]:pr-2 sm:pl-3 sm:pr-4 py-2
                      bg-[#1877F2] text-white shadow-sm
                      hover:bg-[#1668d6] hover:shadow-md hover:-translate-y-px
                      active:translate-y-0 transition-all duration-150">
           <FacebookMark size={22} />
-          <span className="leading-tight text-left">
+          {/* Sui telefoni più stretti resta il solo marchio: la scritta non ci sta. */}
+          <span className="leading-tight text-left max-[385px]:hidden">
             <span className="block text-[13px] sm:text-sm font-semibold whitespace-nowrap">{t("Il gruppo")}</span>
             <span className="hidden sm:block mono text-[10px] text-white/75 tracking-wide">
               {t("{n} iscritti", { n: iscritti })}
@@ -184,6 +185,7 @@ function SiteHeader() {
         </a>
 
         <SceltaLingua />
+        <MiPiace />
 
         <button
           onClick={() => setOpen((v) => !v)}
@@ -316,7 +318,6 @@ export default function App() {
                 {t("Quanto conosci l'isola?")}
               </a>
             </div>
-            <MiPiace />
           </div>
         </div>
       </section>
